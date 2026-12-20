@@ -1,0 +1,1 @@
+module.exports={content:["./src/**/*.{ts,tsx}"],darkMode:"class",theme:{extend:{colors:{bg:"var(--bg)",panel:"var(--panel)",line:"var(--line)",fg:"var(--fg)",mute:"var(--mute)",accent:"var(--accent)"},fontFamily:{sans:["var(--f-sans)","system-ui"],mono:["var(--f-mono)","monospace"]}}}};
