@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import type { PortfolioData } from "@/types/portfolio";
-const links = [["about","About"],["projects","Works"],["journey","Journey"],["skills","Stack"],["achievements","Awards"]];
+const links = [["about","About"],["projects","Works"],["journey","Experience"],["skills","Stack"],["achievements","Awards"]];
 export function Navbar({ d }: { d: PortfolioData }) {
   const [open, setOpen] = useState(false);
   return (<header className="sticky top-3 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-7xl rounded-full border border-line bg-bg/90 shadow-sm backdrop-blur">
@@ -14,6 +14,6 @@ export function Navbar({ d }: { d: PortfolioData }) {
         <button className="btn !p-2 lg:hidden" aria-expanded={open} aria-controls="mnav" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}</button>
       </div>
     </nav>
-    {open && <ul id="mnav" onKeyDown={e => e.key === "Escape" && setOpen(false)} className="border-t border-line px-5 py-3 lg:hidden">{links.map(([id, l]) => <li key={id}><a onClick={() => setOpen(false)} className="block py-2" href={`#${id}`}>{l}</a></li>)}</ul>}
+    {open && <ul id="mnav" onKeyDown={e => e.key === "Escape" && setOpen(false)} className="border-t border-line px-5 py-3 lg:hidden">{links.map(([id, l]) => <li key={id}><a onClick={() => setOpen(false)} className="block py-2" href={`#${id}`}>{l}</a></li>)}<li><a onClick={() => setOpen(false)} className="block py-2 font-semibold text-accent" href="#contact">Contact</a></li></ul>}
   </header>);
 }

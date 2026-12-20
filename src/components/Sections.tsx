@@ -21,13 +21,20 @@ export const Stats = ({ d }: P) => {
 };
 
 export const Journey = ({ d }: P) => (
-  <Section id="journey" label="journey" title="My Journey">
+  <Section id="journey" label="journey" title="Experience">
     {d.experience.length === 0 ? <p className="text-mute">Experience entries will appear here as they are added to <code className="font-mono">portfolio.ts</code>.</p> :
     <ol className="space-y-6 border-l border-line pl-6">{d.experience.map((e, i) => (
-      <Reveal key={i}><li className="relative"><span className="absolute -left-[30px] top-2 h-2.5 w-2.5 rounded-full bg-accent" />
-        <p className="font-mono text-xs text-mute">{e.startDate} – {e.endDate ?? "Present"} · {e.type}</p>
-        <h3 className="text-lg font-medium">{e.title} · {e.organization}</h3><p className="text-mute">{e.description}</p>
-        <div className="mt-2 flex flex-wrap gap-1.5">{e.technologies?.map(t => <span key={t} className="tag">{t}</span>)}</div></li></Reveal>))}</ol>}
+      <Reveal key={i}><li className="card relative p-6"><span className="absolute -left-[31px] top-7 h-2.5 w-2.5 rounded-full bg-accent" />
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-mute">
+          <span className="tag">{e.type}</span>
+          <span>{e.startDate} – {e.endDate ?? "Present"}</span>
+          {e.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3 text-accent" />{e.location}</span>}
+        </div>
+        <h3 className="mt-3 text-xl font-medium">{e.title}</h3>
+        <p className="text-sm font-medium text-accent">{e.organization}</p>
+        <p className="mt-2 text-mute">{e.description}</p>
+        {e.highlights && e.highlights.length > 0 && <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-mute">{e.highlights.map(h => <li key={h}>{h}</li>)}</ul>}
+        {e.technologies && e.technologies.length > 0 && <div className="mt-4 flex flex-wrap gap-1.5">{e.technologies.map(t => <span key={t} className="tag">{t}</span>)}</div>}</li></Reveal>))}</ol>}
   </Section>);
 
 export const EducationSection = ({ d }: P) => (
@@ -51,7 +58,25 @@ export const Achievements = ({ d }: P) => (
       <Reveal key={a.title}><li className="card relative p-5"><span className="absolute -left-[31px] top-6 h-2.5 w-2.5 rounded-full bg-accent" />
         <div className="flex flex-wrap items-center gap-2"><span className="tag">{a.type}</span><span className="font-mono text-xs text-mute">{a.date}</span></div>
         <h3 className="mt-2 text-lg font-medium">{a.title}</h3><p className="text-sm text-accent">{a.organization}</p><p className="mt-2 text-mute">{a.description}</p></li></Reveal>))}</ol>
-    {d.certifications.length > 0 && <ul className="mt-8 grid gap-3 md:grid-cols-2">{d.certifications.map(c => <li key={c.name} className="card p-4">{c.name} <span className="text-mute">— {c.issuer}</span></li>)}</ul>}
+    {d.certifications.length > 0 && (
+      <div className="mt-10">
+        <h3 className="mb-4 font-mono text-xs uppercase tracking-[.22em] text-accent">Certifications</h3>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {d.certifications.map(c => (
+            <Reveal key={c.name}>
+              <li className="card p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="tag">Verified</span>
+                  {c.date && <span className="font-mono text-xs text-mute">{c.date}</span>}
+                </div>
+                <p className="mt-2 text-lg font-medium">{c.name}</p>
+                <p className="text-sm text-accent">{c.issuer}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    )}
   </Section>);
 
 export const Research = ({ d }: P) => (
