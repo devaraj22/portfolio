@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import type { PortfolioData } from "@/types/portfolio";
-const links = [["about","About"],["projects","Works"],["journey","Experience"],["skills","Stack"],["achievements","Awards"]];
+const links = [["about","About"],["projects","Works"],["journey","Experience"],["skills","Stack"],["achievements","Awards"],["faq","FAQ"]];
 export function Navbar({ d }: { d: PortfolioData }) {
   const [open, setOpen] = useState(false);
   return (<header className="sticky top-3 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-7xl rounded-full border border-line bg-bg/90 shadow-sm backdrop-blur">

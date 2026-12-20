@@ -1,7 +1,9 @@
 import type { PortfolioData } from "@/types/portfolio";
+import { resolveSiteUrl } from "@/lib/site";
 // SINGLE SOURCE OF TRUTH. Edit here; the UI re-renders automatically.
 // Swap for an API/CMS later via src/lib/getPortfolio.ts.
 export const portfolioData: PortfolioData = {
+  lastUpdated: "2026-12-20",
   personal: {
     name: "Devaraj M",
     role: "AI & Data Science Undergraduate",
@@ -10,7 +12,7 @@ export const portfolioData: PortfolioData = {
     phone: "+91 90257 35850",
     resumeUrl: "/resume/Devaraj_M_Resume.pdf",
     accentColor: "#ff6b00",
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    siteUrl: resolveSiteUrl(),
   },
   hero: {
     eyebrow: "AI / ML ENGINEER & DATA SCIENCE",
@@ -145,6 +147,32 @@ export const portfolioData: PortfolioData = {
       },
     ],
   },
+  faq: [
+    {
+      question: "Who is Devaraj M?",
+      answer: "Devaraj M is an AI & Data Science undergraduate (B.Tech, 2023–2027, CGPA 7.4/10) at SSM Institute of Engineering and Technology in Dindigul, Tamil Nadu, India, and a former AI/ML Engineer Intern at AmperePro Engineers India Pvt. Ltd. He builds end-to-end systems across Generative AI, Agentic RAG, NLP, Computer Vision, and full-stack web engineering.",
+    },
+    {
+      question: "What internship experience does Devaraj M have?",
+      answer: "Devaraj M completed a 3-month AI/ML Engineer Internship at AmperePro Engineers India Pvt. Ltd. in Bengaluru, Karnataka from 10 July 2026 to 10 October 2026. He contributed to AI-driven engineering software, AI/ML model integration, engineering calculations, technical specifications, database migrations, and intelligent automation workflows.",
+    },
+    {
+      question: "What AI and Generative AI projects has Devaraj M built?",
+      answer: "His featured projects include the Agentic Hybrid RAG Research Assistant (built with LangGraph, LlamaIndex, ChromaDB, Groq Cloud API, Ollama, Tavily, and Streamlit for self-correcting PDF and web retrieval with citations) and Transcribe-Pro, a full-stack meeting transcription and analysis app using React, TypeScript, FastAPI, and Whisper.",
+    },
+    {
+      question: "What is Devaraj M's core technical stack?",
+      answer: "He works primarily with Python, TypeScript, HTML, and CSS; Generative AI tools including LangGraph, LangChain, LlamaIndex, ChromaDB, Ollama, and Groq Cloud API; frameworks such as FastAPI, React, Streamlit, Pandas, NumPy, and Matplotlib; and core domains including NLP, Computer Vision, OCR, Whisper ASR, REST APIs, and database migrations.",
+    },
+    {
+      question: "What hackathons and research has Devaraj M completed?",
+      answer: "He competed in Hack A Cure at VIT Chennai (October 2025, 24-hour health-tech hackathon applying Computer Vision and NLP) and the Gen-AI Hackathon at SSMIET (September 2025). In January 2024, he delivered a paper presentation on Large Language Models in healthcare automation at Emerging Trends in AI, SSMIET.",
+    },
+    {
+      question: "How can recruiters contact Devaraj M for AI/ML or software roles?",
+      answer: "Devaraj M is open to AI/ML internships, software engineering roles, and applied AI collaborations. You can reach him by email at devarajmari217@gmail.com, connect on LinkedIn at linkedin.com/in/m-devaraj, explore his code at github.com/devaraj22, or download his resume PDF directly from this portfolio.",
+    },
+  ],
   socialLinks: [
     { label: "GitHub", url: "https://github.com/devaraj22", icon: "github" },
     { label: "LinkedIn", url: "https://linkedin.com/in/m-devaraj", icon: "linkedin" },

@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Github, ExternalLink, Search, X } from "lucide-react";
+import Link from "next/link";
+import { Github, ExternalLink, Search, X, ArrowRight } from "lucide-react";
 import type { Project } from "@/types/portfolio";
 import { Section } from "./Reveal";
 type Sort = "featured" | "newest" | "category";
@@ -23,7 +24,7 @@ export function ProjectArena({ projects }: { projects: Project[] }) {
     </div>
     <motion.ul layout className="grid gap-5 md:grid-cols-2">
       <AnimatePresence mode="popLayout">{list.map(p => (
-        <motion.li layout key={p.id} initial={{ opacity: 0, scale: .96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: .96, y: 12 }} transition={{ type: "spring", stiffness: 240, damping: 24 }}>
+        <motion.li layout key={p.id} initial={{ opacity: 1, scale: .98, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: .96, y: 12 }} transition={{ type: "spring", stiffness: 240, damping: 24 }}>
           <motion.button whileHover={{ y: -7 }} whileTap={{ scale: .985 }} onClick={() => setOpen(p)} className="card project-card group block h-full w-full overflow-hidden text-left">
             {p.image ? <Image src={p.image} alt={`${p.title} screenshot`} width={800} height={400} loading="lazy" className="h-44 w-full object-cover" /> :
               <div className="grid h-32 place-items-center border-b border-line font-mono text-3xl text-accent/70 transition-transform duration-500 group-hover:scale-110" aria-hidden>{"</>"}</div>}
@@ -33,6 +34,14 @@ export function ProjectArena({ projects }: { projects: Project[] }) {
               <div className="mt-4 flex flex-wrap gap-1.5">{p.technologies.map(t => <span key={t} className="tag">{t}</span>)}</div></div>
           </motion.button></motion.li>))}</AnimatePresence></motion.ul>
     {list.length === 0 && <p className="text-mute">No projects match.</p>}
+    <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-mute">
+      <span className="uppercase tracking-[.16em]">Case studies:</span>
+      {projects.map(p => (
+        <Link key={p.id} href={`/projects/${p.id}`} className="inline-flex items-center gap-1 text-fg hover:text-accent">
+          {p.title} <ArrowRight className="h-3 w-3" aria-hidden />
+        </Link>
+      ))}
+    </div>
     <AnimatePresence>{open && (
       <motion.div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)}>
         <motion.div role="dialog" aria-modal="true" aria-label={open.title} initial={{ y: 30 }} animate={{ y: 0 }} exit={{ y: 30 }} onClick={e => e.stopPropagation()} className="card max-h-[88vh] w-full max-w-2xl overflow-y-auto p-6">
@@ -42,7 +51,7 @@ export function ProjectArena({ projects }: { projects: Project[] }) {
           {open.features && <div className="mt-5"><h4 className="font-mono text-xs uppercase text-accent">Key features</h4><ul className="mt-1 list-disc pl-5 text-mute">{open.features.map(f => <li key={f}>{f}</li>)}</ul></div>}
           {open.architecture && <div className="mt-5"><h4 className="font-mono text-xs uppercase text-accent">Architecture</h4><p className="mt-1 font-mono text-sm text-mute">{open.architecture.join(" → ")}</p></div>}
           <div className="mt-5 flex flex-wrap gap-1.5">{open.technologies.map(t => <span key={t} className="tag">{t}</span>)}</div>
-          <div className="mt-6 flex gap-3">{open.github && <a className="btn btn-primary" href={open.github} target="_blank" rel="noreferrer"><Github className="h-4 w-4" />GitHub</a>}{open.demo && <a className="btn" href={open.demo} target="_blank" rel="noreferrer"><ExternalLink className="h-4 w-4" />Live demo</a>}</div>
+          <div className="mt-6 flex flex-wrap gap-3"><Link className="btn btn-primary" href={`/projects/${open.id}`}>Case study <ArrowRight className="h-4 w-4" /></Link>{open.github && <a className="btn" href={open.github} target="_blank" rel="noopener noreferrer"><Github className="h-4 w-4" />GitHub</a>}{open.demo && <a className="btn" href={open.demo} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4" />Live demo</a>}</div>
         </motion.div></motion.div>)}</AnimatePresence>
   </Section>);
 }

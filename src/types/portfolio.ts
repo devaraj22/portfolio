@@ -9,9 +9,12 @@ export interface Project { id: string; title: string; subtitle?: string; categor
 export interface Achievement { title: string; organization: string; date: string; description: string; type: string }
 export interface Certification { name: string; issuer: string; date?: string; url?: string }
 export interface ResearchItem { title: string; venue?: string; date?: string; description: string }
+export interface FaqItem { question: string; answer: string }
 export interface PortfolioData {
+  lastUpdated: string;
   personal: PersonalInfo; hero: Hero; about: { heading: string; paragraphs: string[] };
   education: Education[]; experience: Experience[]; skills: SkillCategory[]; projects: Project[];
   achievements: Achievement[]; certifications: Certification[]; research: { interests: string[]; items: ResearchItem[] };
+  faq: FaqItem[];
   socialLinks: SocialLink[]; contact: { heading: string; subtext: string }; github: { username: string; featuredRepos: string[] };
 }
