@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono", display:
 
 const defaultTitle = `${d.personal.name} | AI & Data Science Developer`;
 const description =
-  "Portfolio of Devaraj M — AI & Data Science undergraduate and former AI/ML Engineer Intern at AmperePro Engineers India Pvt. Ltd. Building Agentic RAG, NLP, Computer Vision, FastAPI, and React systems.";
+  "Devaraj M — AI & Data Science undergraduate & former AI/ML Engineer Intern (AmperePro). Building Agentic RAG, NLP, Computer Vision, FastAPI & React systems.";
 
 export const viewport: Viewport = {
   themeColor: d.personal.accentColor,

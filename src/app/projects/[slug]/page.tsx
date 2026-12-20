@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!project) return {};
 
   const title = `${project.title} — Case Study`;
-  const description = project.longDescription ?? project.description;
+  const description = project.description;
   const canonicalPath = `/projects/${project.id}`;
 
   return {

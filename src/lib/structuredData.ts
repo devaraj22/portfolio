@@ -194,6 +194,7 @@ export function buildProjectPageJsonLd(d: PortfolioData, project: Project) {
         "@id": personId,
         name: d.personal.name,
         url: siteUrl,
+        sameAs: d.socialLinks.filter((s) => s.url.startsWith("http")).map((s) => s.url),
       },
     ],
   };
