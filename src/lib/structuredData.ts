@@ -4,6 +4,30 @@ export function safeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+const MONTHS: Record<string, string> = {
+  jan: "01", january: "01", feb: "02", february: "02", mar: "03", march: "03",
+  apr: "04", april: "04", may: "05", jun: "06", june: "06",
+  jul: "07", july: "07", aug: "08", august: "08", sep: "09", september: "09",
+  oct: "10", october: "10", nov: "11", november: "11", dec: "12", december: "12",
+};
+
+function toIsoDate(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const s = raw.trim();
+  if (/^\d{4}-\d{2}(-\d{2})?$/.test(s)) return s;
+  const dmy = s.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  if (dmy) {
+    const m = MONTHS[dmy[2].toLowerCase()];
+    if (m) return `${dmy[3]}-${m}-${dmy[1].padStart(2, "0")}`;
+  }
+  const my = s.match(/^([A-Za-z]+)\s+(\d{4})$/);
+  if (my) {
+    const m = MONTHS[my[1].toLowerCase()];
+    if (m) return `${my[2]}-${m}`;
+  }
+  return /^\d{4}$/.test(s) ? s : undefined;
+}
+
 export function buildHomeJsonLd(d: PortfolioData) {
   const siteUrl = d.personal.siteUrl;
   const personId = `${siteUrl}#person`;
@@ -63,7 +87,7 @@ export function buildHomeJsonLd(d: PortfolioData) {
             "@type": "Organization",
             name: c.issuer.split(" · ")[0],
           },
-          ...(c.date ? { dateCreated: c.date } : {}),
+          ...(toIsoDate(c.date) ? { dateCreated: toIsoDate(c.date) } : {}),
         })),
         ...(education
           ? [
@@ -136,7 +160,7 @@ export function buildHomeJsonLd(d: PortfolioData) {
       description: r.description,
       author: { "@id": personId },
       ...(r.venue ? { publisher: { "@type": "Organization", name: r.venue } } : {}),
-      ...(r.date ? { datePublished: r.date } : {}),
+      ...(toIsoDate(r.date) ? { datePublished: toIsoDate(r.date) } : {}),
     })),
     {
       "@type": "FAQPage",
