@@ -28,6 +28,15 @@ function toIsoDate(raw?: string): string | undefined {
   return /^\d{4}$/.test(s) ? s : undefined;
 }
 
+function toIsoDateTime(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const s = raw.trim();
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/.test(s)) return s;
+  const dateOnly = toIsoDate(s);
+  if (dateOnly && /^\d{4}-\d{2}-\d{2}$/.test(dateOnly)) return `${dateOnly}T00:00:00+05:30`;
+  return undefined;
+}
+
 export function buildHomeJsonLd(d: PortfolioData) {
   const siteUrl = d.personal.siteUrl;
   const personId = `${siteUrl}#person`;
@@ -127,7 +136,7 @@ export function buildHomeJsonLd(d: PortfolioData) {
       description: d.hero.description,
       inLanguage: "en-IN",
       publisher: { "@id": personId },
-      dateModified: d.lastUpdated,
+      ...(toIsoDateTime(d.lastUpdated) ? { dateModified: toIsoDateTime(d.lastUpdated) } : {}),
     },
     {
       "@type": "ProfilePage",
@@ -139,7 +148,7 @@ export function buildHomeJsonLd(d: PortfolioData) {
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
       about: { "@id": personId },
-      dateModified: d.lastUpdated,
+      ...(toIsoDateTime(d.lastUpdated) ? { dateModified: toIsoDateTime(d.lastUpdated) } : {}),
       primaryImageOfPage: `${siteUrl}/og-image.png`,
     },
     {
