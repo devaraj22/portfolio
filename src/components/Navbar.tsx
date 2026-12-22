@@ -7,7 +7,7 @@ export function Navbar({ d }: { d: PortfolioData }) {
   const [open, setOpen] = useState(false);
   return (<header className="sticky top-3 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-7xl rounded-full border border-line bg-bg/90 shadow-sm backdrop-blur">
     <nav aria-label="Primary" className="mx-auto flex h-14 items-center justify-between px-5 md:px-7">
-      <a href="#top" className="text-xl font-semibold tracking-tighter">DM<span className="text-accent">.</span></a>
+      <a href="#top" aria-label={`${d.personal.name} — Home`} className="text-xl font-semibold tracking-tighter">DM<span className="text-accent">.</span></a>
       <ul className="hidden gap-7 font-mono text-[10px] uppercase tracking-[.15em] text-mute lg:flex">{links.map(([id, l]) => <li key={id}><a className="hover:text-fg" href={`#${id}`}>{l}</a></li>)}</ul>
       <div className="flex items-center gap-2">
         <a href="#contact" className="btn hidden !bg-black !px-5 !py-2 !text-[10px] !text-white lg:inline-flex">Contact</a>
