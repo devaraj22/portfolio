@@ -101,7 +101,7 @@ export const Faq = ({ d }: P) => (
     <div className="grid gap-3 md:grid-cols-2">
       {d.faq.map((item) => (
         <Reveal key={item.question}>
-          <details className="card group p-5 open:border-accent/50">
+          <details className="card group p-5 open:border-accent">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium">
               <h3>{item.question}</h3>
               <span className="shrink-0 font-mono text-lg text-accent transition-transform group-open:rotate-45" aria-hidden>+</span>

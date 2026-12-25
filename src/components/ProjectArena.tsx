@@ -27,7 +27,7 @@ export function ProjectArena({ projects }: { projects: Project[] }) {
         <motion.li layout key={p.id} initial={{ opacity: 1, scale: .98, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: .96, y: 12 }} transition={{ type: "spring", stiffness: 240, damping: 24 }}>
           <motion.button whileHover={{ y: -7 }} whileTap={{ scale: .985 }} onClick={() => setOpen(p)} className="card project-card group block h-full w-full overflow-hidden text-left">
             {p.image ? <Image src={p.image} alt={`${p.title} screenshot`} width={800} height={400} loading="lazy" className="h-44 w-full object-cover" /> :
-              <div className="grid h-32 place-items-center border-b border-line font-mono text-3xl text-accent/70 transition-transform duration-500 group-hover:scale-110" aria-hidden>{"</>"}</div>}
+              <div className="grid h-32 place-items-center border-b border-line font-mono text-3xl text-accent opacity-70 transition-transform duration-500 group-hover:scale-110" aria-hidden>{"</>"}</div>}
             <div className="p-5"><div className="flex flex-wrap gap-1.5">{p.category.map(c => <span key={c} className="tag text-accent">[{c.toUpperCase()}]</span>)}<span className="tag">{p.status}</span></div>
               <h3 className="mt-3 text-xl font-semibold">{p.title}</h3>{p.subtitle && <p className="text-sm text-accent">{p.subtitle}</p>}
               <p className="mt-2 text-mute">{p.description}</p>
