@@ -85,7 +85,8 @@ npm run dev
 | `npm run lint` | Run ESLint (`next/core-web-vitals`) |
 | `npm run typecheck` | Run strict TypeScript check (`tsc --noEmit`) |
 | `npm test` | Run Vitest unit tests (`src/lib/__tests__`) |
-| `npm run validate:seo` | Validate built HTML metadata, canonicals, JSON-LD, sitemap, robots, and links |
+| `npm run validate:seo` | Validate built HTML metadata, canonicals, JSON-LD, sitemap, robots, IndexNow key, and links |
+| `npm run indexnow` | Notify IndexNow (`api.indexnow.org`) with live `sitemap.xml` URLs (Bing, Copilot, DuckDuckGo, Yandex) |
 | `npm run build` | Build production bundle (11 static/SSG routes) |
 | `npm run start` | Serve production build locally |
 | `npm run audit:prod` | Check production dependencies for high/critical advisories |
