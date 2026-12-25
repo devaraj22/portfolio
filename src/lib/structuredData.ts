@@ -65,7 +65,24 @@ export function buildHomeJsonLd(d: PortfolioData) {
       url: siteUrl,
       email: `mailto:${d.personal.email}`,
       ...(d.personal.phone ? { telephone: d.personal.phone } : {}),
-      image: `${siteUrl}/images/devaraj.jpg`,
+      image: [
+        {
+          "@type": "ImageObject",
+          url: `${siteUrl}/images/devaraj-hero.jpg`,
+          contentUrl: `${siteUrl}/images/devaraj-hero.jpg`,
+          caption: `${d.personal.name} — AI Engineer portrait`,
+          width: 1065,
+          height: 1477,
+        },
+        {
+          "@type": "ImageObject",
+          url: `${siteUrl}/images/devaraj.jpg`,
+          contentUrl: `${siteUrl}/images/devaraj.jpg`,
+          caption: `${d.personal.name} — AI & Data Science Engineer`,
+          width: 666,
+          height: 832,
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Dindigul",
@@ -150,7 +167,14 @@ export function buildHomeJsonLd(d: PortfolioData) {
       mainEntity: { "@id": personId },
       about: { "@id": personId },
       ...(toIsoDateTime(d.lastUpdated) ? { dateModified: toIsoDateTime(d.lastUpdated) } : {}),
-      primaryImageOfPage: `${siteUrl}/og-image.png`,
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/images/devaraj-hero.jpg`,
+        contentUrl: `${siteUrl}/images/devaraj-hero.jpg`,
+        caption: `${d.personal.name} — AI Engineer portrait`,
+        width: 1065,
+        height: 1477,
+      },
     },
     {
       "@type": "ItemList",
