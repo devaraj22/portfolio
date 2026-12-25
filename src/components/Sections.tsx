@@ -126,7 +126,7 @@ export const Contact = ({ d }: P) => (
 export const Footer = ({ d }: P) => (
   <footer className="border-t border-line py-8 text-center font-mono text-xs text-mute">
     <nav aria-label="Footer" className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6">
-      <span>© {new Date().getFullYear()} {d.personal.name}</span>
+      <span>© {d.lastUpdated.slice(0, 4)} {d.personal.name}</span>
       <span aria-hidden>·</span>
       <a href={d.personal.resumeUrl} className="hover:text-accent">Resume PDF</a>
       <span aria-hidden>·</span>
