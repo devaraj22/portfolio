@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: { params: { slug: string }
               width={36}
               height={36}
               priority
-              className="h-9 w-9 rounded-full border border-line object-cover object-top ring-2 ring-accent/25 transition-transform duration-200 group-hover:scale-105 group-hover:ring-accent"
+              className="h-9 w-9 rounded-full border border-line bg-white object-cover object-top ring-2 ring-black/10 transition-all duration-200 group-hover:scale-105 group-hover:ring-accent"
             />
           </Link>
           <Link href="/#projects" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.16em] text-mute hover:text-fg">

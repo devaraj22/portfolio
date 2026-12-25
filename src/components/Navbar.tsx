@@ -15,7 +15,7 @@ export function Navbar({ d }: { d: PortfolioData }) {
           width={36}
           height={36}
           priority
-          className="h-9 w-9 rounded-full border border-line object-cover object-top ring-2 ring-accent/25 transition-transform duration-200 group-hover:scale-105 group-hover:ring-accent"
+          className="h-9 w-9 rounded-full border border-line bg-white object-cover object-top ring-2 ring-black/10 transition-all duration-200 group-hover:scale-105 group-hover:ring-accent"
         />
       </a>
       <ul className="hidden gap-7 font-mono text-[10px] uppercase tracking-[.15em] text-mute lg:flex">{links.map(([id, l]) => <li key={id}><a className="hover:text-fg" href={`#${id}`}>{l}</a></li>)}</ul>
