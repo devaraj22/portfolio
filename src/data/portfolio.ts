@@ -3,7 +3,7 @@ import { resolveSiteUrl } from "@/lib/site";
 // SINGLE SOURCE OF TRUTH. Edit here; the UI re-renders automatically.
 // Swap for an API/CMS later via src/lib/getPortfolio.ts.
 export const portfolioData: PortfolioData = {
-  lastUpdated: "2026-12-20",
+  lastUpdated: "2026-12-25",
   personal: {
     name: "Devaraj M",
     role: "AI & Data Science Undergraduate",
