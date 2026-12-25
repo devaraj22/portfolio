@@ -161,6 +161,14 @@ export const portfolioData: PortfolioData = {
       answer: "His featured projects include the Agentic Hybrid RAG Research Assistant (built with LangGraph, LlamaIndex, ChromaDB, Groq Cloud API, Ollama, Tavily, and Streamlit for self-correcting PDF and web retrieval with citations) and Transcribe-Pro, a full-stack meeting transcription and analysis app using React, TypeScript, FastAPI, and Whisper.",
     },
     {
+      question: "What problems do Devaraj M's projects solve?",
+      answer: "His projects reduce manual effort and improve answer reliability in real workflows: OCR-based prescription digitization cut manual data-entry time by 70%, the Agentic Hybrid RAG Research Assistant addresses single-pass retrieval gaps with self-correcting hybrid search and citations, and Transcribe-Pro automates audio/video meeting transcription and structured review.",
+    },
+    {
+      question: "What is Agentic Hybrid RAG in Devaraj M's research assistant?",
+      answer: "Agentic Hybrid RAG uses a stateful LangGraph workflow instead of a fixed one-shot search pipeline. It classifies each query into PDF_ONLY, WEB_ONLY, or HYBRID retrieval modes, grades retrieved evidence relevance from 0.0 to 1.0, autonomously reformulates weak queries for up to two retries, and generates answers backed by page-number or URL citations.",
+    },
+    {
       question: "What is Devaraj M's core technical stack?",
       answer: "He works primarily with Python, TypeScript, HTML, and CSS; Generative AI tools including LangGraph, LangChain, LlamaIndex, ChromaDB, Ollama, and Groq Cloud API; frameworks such as FastAPI, React, Streamlit, Pandas, NumPy, and Matplotlib; and core domains including NLP, Computer Vision, OCR, Whisper ASR, REST APIs, and database migrations.",
     },
