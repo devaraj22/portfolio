@@ -76,9 +76,10 @@ No fabricated ratings, reviews, pricing, or fake metrics are emitted anywhere.
 | Platform | Verification File | Status |
 | --- | --- | --- |
 | **Google Search Console** | `public/google5e6277bc719db4f0.html` | Deployed & serving HTTP `200` (URL prefix property `https://devaraj.vercel.app/`) |
-| **Bing Webmaster Tools** | `public/BingSiteAuth.xml` | Deployed & serving HTTP `200` |
+| **Bing Webmaster Tools** | `public/BingSiteAuth.xml` | Deployed & serving HTTP `200` (verified) |
+| **IndexNow (Bing / DuckDuckGo / Yandex)** | `public/a9cbbc31a9763811d97002b6ddf9d0c5.txt` | Public verification key + automatic `main` push ping (`npm run indexnow`) |
 
-Do **not** remove either file from `public/`, or verification will fail. Optional meta-tag verification is also supported via `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel Environment Variables.
+Do **not** remove these verification files from `public/`, or verification will fail. Optional meta-tag verification is also supported via `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel Environment Variables. *(Note: Google does not use IndexNow — it discovers updates via `sitemap.xml`.)*
 
 ---
 

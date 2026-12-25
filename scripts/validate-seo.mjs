@@ -65,6 +65,18 @@ function checkRequiredPublicAssets() {
       fail(`Missing or empty public asset: public/${rel}`);
     }
   }
+
+  const indexNowFiles = fs.readdirSync(PUBLIC_DIR).filter((name) => /^[a-f0-9]{32}\.txt$/.test(name));
+  if (indexNowFiles.length !== 1) {
+    fail(`Expected exactly 1 IndexNow key file in public/, found ${indexNowFiles.length}`);
+  } else {
+    const keyFile = indexNowFiles[0];
+    const expectedKey = keyFile.replace(/\.txt$/, "");
+    const actualKey = fs.readFileSync(path.join(PUBLIC_DIR, keyFile), "utf8").trim();
+    if (actualKey !== expectedKey) {
+      fail(`IndexNow key file public/${keyFile} content does not match filename`);
+    }
+  }
 }
 
 function checkGeneratedCrawlFiles() {
