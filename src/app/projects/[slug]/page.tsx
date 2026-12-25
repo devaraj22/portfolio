@@ -15,10 +15,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  const { slug } = await params;
   const d = await getPortfolio();
-  const project = d.projects.find((p) => p.id === params.slug);
+  const project = d.projects.find((p) => p.id === slug);
   if (!project) return {};
 
   const title = `${project.title} — Case Study`;
@@ -35,7 +36,7 @@ export async function generateMetadata({
       title: `${project.title} | ${d.personal.name}`,
       description,
       url: `${d.personal.siteUrl}${canonicalPath}`,
-      siteName: `${d.personal.name} Portfolio`,
+      siteName: d.personal.name,
       locale: "en_IN",
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${project.title} — ${d.personal.name}` }],
     },
@@ -48,9 +49,14 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProjectPage({ params }: { params: { slug: string } }) {
+export default async function ProjectPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const d = await getPortfolio();
-  const project = d.projects.find((p) => p.id === params.slug);
+  const project = d.projects.find((p) => p.id === slug);
   if (!project) notFound();
 
   const otherProjects = d.projects.filter((p) => p.id !== project.id);
