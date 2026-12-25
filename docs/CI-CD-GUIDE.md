@@ -11,10 +11,10 @@ This document complements [`README.md`](../README.md) with operational details f
 | **Repository** | `https://github.com/devaraj22/portfolio` | Public, default branch `main` |
 | **Hosting** | Vercel–GitHub App | Live at `https://devaraj.vercel.app` (auto-deploy on `main`) |
 | **CI Pipeline** | `.github/workflows/ci.yml` | Runs lint, typecheck, unit tests, build, and dependency audit |
-| **Node.js** | `22.x` (`.nvmrc`) | Verified compatible with Next.js `14.2.35` and `15.5.x` |
-| **Unit Tests** | Vitest (`npm test`) | Tests pure logic in `src/lib/` (`site.ts`, `structuredData.ts`, `github.ts`) |
-| **Linting** | ESLint (`npm run lint`) | `eslint@^8.57.0` + `eslint-config-next@14.2.35` |
-| **Dependabot** | Active (GitHub managed) | Open PRs `#1` (`postcss` + `next`) and `#2` (`next@15.5.29`) |
+| **Node.js** | `22.x` (`.nvmrc`) | Verified compatible with Next.js `15.5.31` |
+| **Unit Tests** | Vitest (`npm test`) | `vitest@^5.1.2` testing pure logic in `src/lib/` (`site.ts`, `structuredData.ts`, `github.ts`) |
+| **Linting** | ESLint (`npm run lint`) | `eslint@^8.57.1` + `eslint-config-next@^15.5.31` |
+| **Dependabot** | Active (GitHub managed) | Advisories reduced from 9 npm / 30 Dependabot alerts to 2 transitive `postcss@8.4.31` inside `next@15.5.31` |
 | **Secrets in CI** | None required | Workflow uses `permissions: contents: read` only |
 
 ---
@@ -34,8 +34,8 @@ Runs on `ubuntu-latest` for every push and PR targeting `main` or `develop`:
 
 ### Job 2 — `dependency-audit` (Security Visibility)
 Runs `npm audit --omit=dev --audit-level=high` without executing lifecycle scripts.
-- Currently configured with `continue-on-error: true` **only because** `next@14.2.35` has open advisories pending review/merge of Dependabot PR `#2` (`next@15.5.29`).
-- **Action required after upgrading to Next.js 15:** Change `continue-on-error: true` to `false` (or remove the line) so future high/critical production advisories block merges automatically.
+- Currently configured with `continue-on-error: true` **only because** `next@15.5.31` still bundles nested `next/node_modules/postcss@8.4.31` (2 transitive advisories; top-level `postcss` is `8.5.35`). The only automatic fix is a breaking jump to `next@16`.
+- **Action required after upgrading to Next.js 16:** Change `continue-on-error: true` to `false` (or remove the line) so future high/critical production advisories block merges automatically.
 
 ### Updating Pinned Action SHAs
 When upgrading any GitHub Action, inspect release notes and update both the SHA and trailing version comment together:
@@ -77,10 +77,7 @@ git push -u origin develop
 Do **not** change the repository default branch from `main` without team/owner approval.
 
 ### D. Review Open Dependabot PRs
-- PR `#1`: `Bump postcss and next`
-- PR `#2`: `Bump next from 14.2.35 to 15.5.29`
-
-Test PR `#2` locally in a branch before merging because Next.js `15` introduces breaking changes (for example, async route `params` in App Router dynamic pages like `src/app/projects/[slug]/page.tsx`). Note that top-level `postcss` is already `8.5.32`, while `next@14.2.35` bundles `next/node_modules/postcss@8.4.31`.
+After upgrading to `next@15.5.31`, `eslint-config-next@15.5.31`, `vitest@^5.1.2`, and `@types/node@^22.20.8`, close or allow GitHub to auto-close superseded Dependabot PRs targeting older versions. Only `next/node_modules/postcss@8.4.31` remains nested inside `next@15.5.31` (requiring a planned Next.js 16 migration later).
 
 ---
 
@@ -97,7 +94,7 @@ Run this checklist on every **Preview** and **Production** release:
   - `/resume/Devaraj_M_Resume.pdf`
   - `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`
   - `/llms.txt`, `/llms-full.txt`
-  - `/og-image.png`, `/icon.svg`
+  - `/og-image.png`, `/icon.png`, `/apple-icon.png`, `/images/devaraj-hero.jpg`, `/images/devaraj.jpg`, `/images/devaraj-avatar.jpg`
   - `/google5e6277bc719db4f0.html`, `/BingSiteAuth.xml`
 - [ ] **404 handling:** Unknown path returns HTTP `404` with the branded `Page not found` page.
 - [ ] **Assets & runtime:** No broken images, 404 chunks, hydration warnings, or browser console errors.
@@ -134,7 +131,7 @@ No paid services are required for a personal portfolio:
 
 ## 7. Future DevOps Recommendations
 
-1. **Upgrade Next.js 14 → 15.x** (update `params` typing in `src/app/projects/[slug]/page.tsx` to `Promise<{ slug: string }>`), then make `dependency-audit` mandatory (`continue-on-error: false`).
+1. **Upgrade Next.js 15 → 16.x** (replacing deprecated `next lint` with ESLint CLI and clearing nested `postcss@8.4.31`), then make `dependency-audit` mandatory (`continue-on-error: false`).
 2. **Add dead-code detection** (e.g., `knip`) as the codebase grows.
 3. **Add Playwright smoke tests** against the Vercel Preview URL (verifying status codes, JSON-LD parsing, mobile viewport overflow, and modal/FAQ interactions).
 4. **Add GitHub CodeQL** (`javascript-typescript`) if you add API routes or server actions later.

@@ -12,9 +12,9 @@
 | **Global metadata** | `title.template`, `description`, `keywords`, `authors`, `robots`, `googleBot`, `en_IN` OpenGraph, Twitter/X card, `llms.txt` alternate links | `src/app/layout.tsx` |
 | **Static case-study pages** | Dedicated SSG pages with unique titles, descriptions, canonicals, and breadcrumbs | `src/app/projects/[slug]/page.tsx` |
 | **Social preview card** | Static `1200x630` PNG brand card (zero runtime cold start) | `public/og-image.png` |
-| **Crawl files** | Dynamic `robots.txt`, `sitemap.xml`, and `manifest.webmanifest` | `src/app/robots.ts`, `src/app/sitemap.ts`, `src/app/manifest.ts` |
+| **Crawl files** | Dynamic `robots.txt`, `sitemap.xml` (with Next.js 15 Image Sitemap `<image:loc>` entries), and `manifest.webmanifest` | `src/app/robots.ts`, `src/app/sitemap.ts`, `src/app/manifest.ts` |
 | **404 handling** | Branded HTTP `404` page with links back to `/` and project case studies | `src/app/not-found.tsx` |
-| **Security & headers** | `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `poweredByHeader: false` | `next.config.js` |
+| **Security & headers** | `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `poweredByHeader: false`, `images.formats: ["image/avif", "image/webp"]` | `next.config.js` |
 
 ### Heading Hierarchy & Semantic HTML
 - Every route has exactly **one `<h1>`**, logical `H1 → H2 → H3` order, `<main>`, `<header>`, `<nav aria-label="...">`, `<article>`, `<ol>`/`<ul>` with direct `<li>` children, and a keyboard `Skip to content` link.
@@ -57,8 +57,8 @@ All JSON-LD blocks are escaped with `safeJsonLd()` (`<` → `\u003c`) to prevent
 
 | Route | Schema.org `@graph` Types | Notes |
 | --- | --- | --- |
-| `/` | `Person`, `WebSite`, `ProfilePage`, `ItemList` → `SoftwareSourceCode`, `CreativeWork`, `FAQPage` | `dateModified` uses full ISO 8601 datetime with timezone (`+05:30`) for Google `ProfilePage` validation; `dateCreated` (`2026-10-10`) and `datePublished` (`2024-01`) use ISO 8601 |
-| `/projects/[slug]` | `BreadcrumbList`, `SoftwareSourceCode`, `Person` | Includes `sameAs` links and `codeRepository` URLs |
+| `/` | `Person`, `WebSite`, `ProfilePage`, `ItemList` → `SoftwareSourceCode`, `CreativeWork`, `FAQPage` | `dateModified` uses full ISO 8601 datetime with timezone (`+05:30`) for Google `ProfilePage` validation; `Person.image` and `ProfilePage.primaryImageOfPage` emit typed `ImageObject`s; `dateCreated` (`2026-10-10`) and `datePublished` (`2024-01`) use ISO 8601 |
+| `/projects/[slug]` | `WebPage`, `BreadcrumbList`, `SoftwareSourceCode`, `Person` | Includes `isPartOf`, `mainEntity`, ISO 8601 `dateModified`, `primaryImageOfPage`, `sameAs` links, and `codeRepository` URLs |
 
 No fabricated ratings, reviews, pricing, or fake metrics are emitted anywhere.
 
@@ -66,7 +66,7 @@ No fabricated ratings, reviews, pricing, or fake metrics are emitted anywhere.
 
 ## 5. Sitemap & Robots Configuration
 
-- **Sitemap:** `https://devaraj.vercel.app/sitemap.xml` includes `/`, `/projects/agentic-rag`, `/projects/transcribe-pro`, and `/resume/Devaraj_M_Resume.pdf` with deterministic `lastmod` from `portfolioData.lastUpdated`.
+- **Sitemap:** `https://devaraj.vercel.app/sitemap.xml` includes `/`, `/projects/agentic-rag`, `/projects/transcribe-pro`, and `/resume/Devaraj_M_Resume.pdf` with deterministic `lastmod` from `portfolioData.lastUpdated`, plus native Google Image Sitemap `<image:loc>` entries (`devaraj-hero.jpg`, `devaraj.jpg`, `og-image.png`).
 - **Robots:** `https://devaraj.vercel.app/robots.txt` declares `Host:` and `Sitemap:` using the resolved production URL and never emits `localhost`.
 
 ---
@@ -99,8 +99,8 @@ Do **not** remove either file from `public/`, or verification will fail. Optiona
 
 | Target Metric | Goal | Current Optimizations |
 | --- | --- | --- |
-| **LCP** | `<= 2.5s` | Hero wrapper renders at `opacity: 1` immediately; `next/font/google` with `display: "swap"`; static SSG pages; small shared JS bundle (`~87 kB`) |
-| **INP** | `<= 200ms` | Minimal client JS (`/` ~13 kB route chunk); lightweight Framer Motion transitions respecting `prefers-reduced-motion`; zero third-party analytics/ad scripts |
+| **LCP** | `<= 2.5s` | Hero wrapper renders at `opacity: 1` immediately; `next/font/google` with `display: "swap"`; static SSG pages; `103 kB` shared first-load JS |
+| **INP** | `<= 200ms` | Minimal client JS (`/` `8.5 kB` route chunk); lightweight Framer Motion transitions respecting `prefers-reduced-motion`; zero third-party analytics/ad scripts |
 | **CLS** | `<= 0.1` | Font metrics handled by `next/font`; fixed aspect cards; `CountUp` SSRs final numeric values immediately so numbers do not jump on load |
 
 Static compression, HTTP/2+, and global CDN caching are handled natively by Vercel.
@@ -121,7 +121,7 @@ npm run validate:seo
 - Single `<h1>` and valid heading hierarchy (no skipped levels)
 - `<img>` `alt` attributes, `<html lang>`, `<main>` landmark, and `<button>` labels
 - Internal link integrity across routes and `public/`
-- Valid `robots.txt` (confirms `Googlebot`/`Bingbot` are not blocked), `sitemap.xml`, `manifest.webmanifest`, `llms.txt`, and `llms-full.txt`
+- Valid `robots.txt` (confirms `Googlebot`/`Bingbot` are not blocked), `sitemap.xml` (including `>= 2` HTTPS `<image:loc>` entries existing under `public/`), `manifest.webmanifest`, `llms.txt`, and `llms-full.txt`
 - Valid JSON-LD parsing, ISO 8601 dates (`ProfilePage.dateModified` requires full datetime with timezone), and `FAQPage` parity with visible HTML
 
 ### Manual External Validators
@@ -141,6 +141,6 @@ No tracking scripts, cookies, or third-party analytics are installed by default.
 ### Future Optimization Roadmap
 1. **Bidirectional `sameAs`:** Add `https://devaraj.vercel.app` to your GitHub (`devaraj22`) and LinkedIn (`m-devaraj`) profiles.
 2. **Project repository hygiene:** Clean tracked `.env` / `storage/history.json` files inside `devaraj22/Transcribe-pro` before deciding whether to make it public.
-3. **Resume cross-link:** Add clickable `devaraj.vercel.app` to `public/resume/Devaraj_M_Resume.pdf`.
+3. **Resume cross-link:** Completed — `public/resume/Devaraj_M_Resume.pdf` now includes a clickable `https://devaraj.vercel.app` header link.
 4. **Lighthouse CI (optional):** Add a lightweight scheduled or PR check against Vercel Preview URLs once you want automated Core Web Vitals budgets.
 5. **Expand case studies:** Add screenshots (`public/images/*` with descriptive `alt` text), measured benchmarks, and new verified projects as you build them — then update `lastUpdated` in `src/data/portfolio.ts`.

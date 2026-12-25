@@ -1,6 +1,6 @@
 # Devaraj M — Portfolio
 
-Personal portfolio of **Devaraj M** (AI & Data Science undergraduate and former AI/ML Engineer Intern at AmperePro Engineers India Pvt. Ltd.), built with **Next.js 14 App Router**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and full **SEO / GEO / AEO** support.
+Personal portfolio of **Devaraj M** (AI & Data Science undergraduate and former AI/ML Engineer Intern at AmperePro Engineers India Pvt. Ltd.), built with **Next.js 15 App Router**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and full **SEO / GEO / AEO** support.
 
 - **Live site:** https://devaraj.vercel.app
 - **Repository:** https://github.com/devaraj22/portfolio
@@ -26,7 +26,9 @@ portfolio/
 ├── public/
 │   ├── BingSiteAuth.xml           # Bing Webmaster Tools verification
 │   ├── google5e6277bc719db4f0.html# Google Search Console verification
-│   ├── icon.svg                   # Brand favicon
+│   ├── icon.png                   # 512x512 round brand favicon
+│   ├── apple-icon.png             # 180x180 Apple touch icon
+│   ├── images/                    # Portraits & avatar (hero, headshot, avatar)
 │   ├── og-image.png               # 1200x630 OpenGraph / Twitter preview image
 │   └── resume/Devaraj_M_Resume.pdf# Downloadable one-page ATS-friendly resume
 ├── src/
@@ -50,10 +52,10 @@ portfolio/
 │   │   └── __tests__/             # Vitest unit tests
 │   └── types/portfolio.ts         # Strict TypeScript interfaces
 ├── .env.example                   # Public env variable template (never commit .env)
-├── .eslintrc.json                 # ESLint configuration for Next.js 14
+├── .eslintrc.json                 # ESLint configuration for Next.js 15
 ├── .nvmrc                         # Node.js major version (22)
-├── next.config.js                 # Security & caching headers
-└── vitest.config.ts               # Vitest test configuration
+├── next.config.js                 # Security, AVIF/WebP image, & caching headers
+└── vitest.config.mts              # Vitest test configuration
 ```
 
 ## 2. Local Development Setup
@@ -109,8 +111,8 @@ GitHub Actions handles **quality validation** only; the native **Vercel–GitHub
 ```text
 Developer Push / PR
    ├──► GitHub Actions (.github/workflows/ci.yml)
-   │       ├── quality-and-build (REQUIRED): npm ci → lint → typecheck → test → build → artifact
-   │       └── dependency-audit (advisory until next 15 upgrade): npm audit --omit=dev
+   │       ├── quality-and-build (REQUIRED): npm ci → lint → typecheck → test → build → validate:seo → artifact
+   │       └── dependency-audit (advisory: 2 transitive postcss@8.4.31 inside next@15.5.31): npm audit --omit=dev
    └──► Vercel–GitHub App
            ├── feature/* / fix/* / PR  → Preview Deployment URL
            └── main (after checks)     → Production Deployment (https://devaraj.vercel.app)
