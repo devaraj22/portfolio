@@ -7,7 +7,7 @@ import { Providers } from "@/components/Providers";
 const sans = Inter({ subsets: ["latin"], variable: "--f-sans", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono", display: "swap" });
 
-const defaultTitle = `${d.personal.name} | AI & Data Science Developer`;
+const defaultTitle = `${d.personal.name} — AI Engineer Portfolio`;
 const description =
   "Devaraj M — AI & Data Science undergraduate & former AI/ML Engineer Intern (AmperePro). Building Agentic RAG, NLP, Computer Vision, FastAPI & React systems.";
 
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: `%s | ${d.personal.name}`,
   },
   description,
-  applicationName: `${d.personal.name} Portfolio`,
+  applicationName: `${d.personal.name} — AI Engineer Portfolio`,
   authors: [{ name: d.personal.name, url: d.personal.siteUrl }],
   creator: d.personal.name,
   publisher: d.personal.name,
@@ -81,11 +81,11 @@ export const metadata: Metadata = {
     lastName: "M",
     username: d.github.username,
     locale: "en_IN",
-    siteName: `${d.personal.name} Portfolio`,
+    siteName: d.personal.name,
     title: defaultTitle,
     description,
     url: d.personal.siteUrl,
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${d.personal.name} — AI & Data Science Developer Portfolio` }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${d.personal.name} — AI Engineer Portfolio` }],
   },
   twitter: {
     card: "summary_large_image",
@@ -94,8 +94,9 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: ["/icon.svg"],
+    icon: [{ url: "/icon.png", sizes: "512x512", type: "image/png" }],
+    shortcut: ["/icon.png"],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }

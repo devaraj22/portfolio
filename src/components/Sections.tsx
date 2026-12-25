@@ -7,7 +7,7 @@ import { SocialIcon } from "./SocialIcon";
 type P = { d: PortfolioData };
 
 export const About = ({ d }: P) => (
-  <section id="about" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-20 md:px-10 md:py-28"><div className="grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
+  <section id="about" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-12 md:px-10 md:py-16"><div className="grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
     <Reveal><h2 className="text-6xl font-medium tracking-tighter md:text-8xl">About<br /><span className="font-accent">me</span></h2><p className="mt-8 font-mono text-[10px] uppercase tracking-[.28em] text-accent">— AI &amp; Data Science</p></Reveal>
     <div className="grid gap-6 md:grid-cols-2">{d.about.paragraphs.map((p, i) => <Reveal key={i} delay={i * .06}><p className="text-lg leading-relaxed text-mute md:text-xl">{p}</p></Reveal>)}</div>
   </div></section>);
