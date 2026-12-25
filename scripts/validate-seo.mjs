@@ -49,7 +49,11 @@ function discoverHtmlRoutes() {
 
 function checkRequiredPublicAssets() {
   const assets = [
-    "icon.svg",
+    "icon.png",
+    "apple-icon.png",
+    "images/devaraj-hero.jpg",
+    "images/devaraj-avatar.jpg",
+    "images/devaraj.jpg",
     "og-image.png",
     "resume/Devaraj_M_Resume.pdf",
     "google5e6277bc719db4f0.html",

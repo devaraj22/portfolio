@@ -25,12 +25,18 @@ describe("structuredData helpers", () => {
     const person = graph.find((node) => node["@type"] === "Person")!;
     expect(person).not.toHaveProperty("worksFor");
     expect(person.sameAs).toEqual(["https://github.com/devaraj22", "https://linkedin.com/in/m-devaraj"]);
+    const images = person.image as GraphNode[];
+    expect(images).toHaveLength(2);
+    expect(images[0].url).toContain("/images/devaraj-hero.jpg");
+    expect(images[1].url).toContain("/images/devaraj.jpg");
 
     const credentials = person.hasCredential as GraphNode[];
     expect(credentials[0]?.dateCreated).toBe("2026-10-10");
 
     const profilePage = graph.find((node) => node["@type"] === "ProfilePage")!;
     const webSite = graph.find((node) => node["@type"] === "WebSite")!;
+    expect(webSite.name).toBe("Devaraj M — AI Engineer Portfolio");
+    expect((profilePage.primaryImageOfPage as GraphNode).url).toContain("/images/devaraj-hero.jpg");
     const isoDateTimePattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
     expect(profilePage.dateModified).toMatch(isoDateTimePattern);
     expect(webSite.dateModified).toMatch(isoDateTimePattern);

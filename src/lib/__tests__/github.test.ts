@@ -53,4 +53,14 @@ describe("fetchRepos", () => {
     );
     await expect(fetchRepos("devaraj22")).rejects.toThrow("GitHub request failed (500)");
   });
+
+  it("URL-encodes usernames before requesting the GitHub API", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => [] });
+    vi.stubGlobal("fetch", fetchMock);
+    await fetchRepos("user name/test");
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.github.com/users/user%20name%2Ftest/repos?sort=updated&per_page=12",
+      { signal: undefined }
+    );
+  });
 });
