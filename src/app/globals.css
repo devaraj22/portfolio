@@ -1,9 +1,9 @@
 @tailwind base;@tailwind components;@tailwind utilities;
 :root{--bg:#fff;--panel:#fcfcfb;--line:#e7e4e0;--fg:#11100f;--mute:#73706c}
-html{scroll-behavior:smooth}body{background:var(--bg);color:var(--fg);font-family:var(--f-sans),Arial,sans-serif;letter-spacing:-.015em;overflow-x:hidden}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--fg);font-family:var(--f-sans),Arial,sans-serif;letter-spacing:-.015em;overflow-x:clip}
 body:before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradient(circle at 84% 12%,#fff2e8 0,transparent 22%),radial-gradient(circle at 5% 56%,#fff7f0 0,transparent 20%);pointer-events:none}
 @layer components {
-.grid-bg{background-image:linear-gradient(115deg,transparent 40%,#ff6b0009 40%,transparent 60%);background-size:220% 100%;animation:drift 16s ease-in-out infinite}
+.grid-bg{background-image:linear-gradient(115deg,transparent 40%,color-mix(in srgb,var(--accent) 4%,transparent) 40%,transparent 60%);background-size:220% 100%;animation:drift 16s ease-in-out infinite}
 .card{position:relative;background:color-mix(in srgb,var(--panel) 90%,white);border:1px solid var(--line);border-radius:2rem;transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .3s}
 .card:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 25px 60px -35px #4a2816;transform:translateY(-4px)}
 .tag{font-family:var(--f-mono);font-size:10px;letter-spacing:.13em;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute);text-transform:uppercase;transition:color .2s,border-color .2s,transform .2s}.tag:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}

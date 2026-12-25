@@ -101,7 +101,7 @@ export const Faq = ({ d }: P) => (
     <div className="grid gap-3 md:grid-cols-2">
       {d.faq.map((item) => (
         <Reveal key={item.question}>
-          <details className="card group p-5 open:border-accent/50">
+          <details className="card group p-5 open:border-accent">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium">
               <h3>{item.question}</h3>
               <span className="shrink-0 font-mono text-lg text-accent transition-transform group-open:rotate-45" aria-hidden>+</span>
@@ -126,7 +126,7 @@ export const Contact = ({ d }: P) => (
 export const Footer = ({ d }: P) => (
   <footer className="border-t border-line py-8 text-center font-mono text-xs text-mute">
     <nav aria-label="Footer" className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6">
-      <span>© {new Date().getFullYear()} {d.personal.name}</span>
+      <span>© {d.lastUpdated.slice(0, 4)} {d.personal.name}</span>
       <span aria-hidden>·</span>
       <a href={d.personal.resumeUrl} className="hover:text-accent">Resume PDF</a>
       <span aria-hidden>·</span>
