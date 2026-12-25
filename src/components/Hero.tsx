@@ -82,18 +82,20 @@ export function Hero({ d }: { d: PortfolioData }) {
               <MapPin className="h-3.5 w-3.5 shrink-0 text-accent" /> {d.personal.location}
             </span>
             <div className="flex gap-4 md:justify-self-center">
-              {d.socialLinks.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.url}
-                  aria-label={s.label}
-                  className="hover:text-accent"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <SocialIcon type={s.icon} />
-                </a>
-              ))}
+              {d.socialLinks.map((s) => {
+                const isExternal = s.url.startsWith("http");
+                return (
+                  <a
+                    key={s.label}
+                    href={s.url}
+                    aria-label={s.label}
+                    className="hover:text-accent"
+                    {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    <SocialIcon type={s.icon} />
+                  </a>
+                );
+              })}
             </div>
             {education && (
               <span className="max-w-full leading-relaxed md:justify-self-end md:text-right">
