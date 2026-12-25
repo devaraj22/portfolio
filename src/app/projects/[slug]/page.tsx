@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
@@ -63,8 +64,15 @@ export default async function ProjectPage({ params }: { params: { slug: string }
       />
       <header className="sticky top-3 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-5xl rounded-full border border-line bg-bg/90 shadow-sm backdrop-blur">
         <nav aria-label="Project navigation" className="flex h-14 items-center justify-between px-5 md:px-7">
-          <Link href="/" className="text-xl font-semibold tracking-tighter">
-            DM<span className="text-accent">.</span>
+          <Link href="/" aria-label={`${d.personal.name} — Home`} className="group flex items-center rounded-full">
+            <Image
+              src="/images/devaraj-avatar.jpg"
+              alt={d.personal.name}
+              width={36}
+              height={36}
+              priority
+              className="h-9 w-9 rounded-full border border-line object-cover object-top ring-2 ring-accent/25 transition-transform duration-200 group-hover:scale-105 group-hover:ring-accent"
+            />
           </Link>
           <Link href="/#projects" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.16em] text-mute hover:text-fg">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to portfolio

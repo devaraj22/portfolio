@@ -3,7 +3,7 @@ import { portfolioData as d } from "@/data/portfolio";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${d.personal.name} | AI & Data Science Developer`,
+    name: `${d.personal.name} — AI Engineer Portfolio`,
     short_name: d.personal.name,
     description: d.hero.description,
     start_url: "/",
@@ -12,9 +12,14 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: d.personal.accentColor,
     icons: [
       {
-        src: "/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/icon.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+      {
+        src: "/apple-icon.png",
+        sizes: "180x180",
+        type: "image/png",
       },
     ],
   };
