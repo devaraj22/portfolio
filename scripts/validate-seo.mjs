@@ -102,6 +102,18 @@ function checkGeneratedCrawlFiles() {
       if (!loc.startsWith("https://")) fail(`sitemap.xml URL is not HTTPS: ${loc}`);
       if (/localhost/i.test(loc)) fail(`sitemap.xml contains localhost URL: ${loc}`);
     }
+    const imgLocs = [...sitemapBody.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]);
+    if (imgLocs.length < 2) {
+      fail(`sitemap.xml expected >= 2 <image:loc> entries for Google Image discovery, found ${imgLocs.length}`);
+    }
+    for (const imgLoc of imgLocs) {
+      if (!imgLoc.startsWith("https://")) fail(`sitemap.xml image URL is not HTTPS: ${imgLoc}`);
+      if (/localhost/i.test(imgLoc)) fail(`sitemap.xml image URL contains localhost: ${imgLoc}`);
+      const rel = new URL(imgLoc).pathname.replace(/^\/+/, "");
+      if (!fs.existsSync(path.join(PUBLIC_DIR, rel))) {
+        fail(`sitemap.xml references missing public image: public/${rel}`);
+      }
+    }
   }
 
   for (const geoFile of ["llms.txt.body", "llms-full.txt.body", "manifest.webmanifest.body"]) {

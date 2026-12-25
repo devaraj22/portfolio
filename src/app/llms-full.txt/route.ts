@@ -7,10 +7,13 @@ export async function GET() {
   const siteUrl = d.personal.siteUrl;
 
   const sections: string[] = [
-    `# ${d.personal.name} — Complete Portfolio Context`,
+    `# ${d.personal.name} — AI Engineer Portfolio (Complete Context)`,
     "",
     `Canonical URL: ${siteUrl}/`,
     `Resume PDF: ${siteUrl}${d.personal.resumeUrl}`,
+    `Primary Portrait: ${siteUrl}/images/devaraj-hero.jpg`,
+    `Headshot: ${siteUrl}/images/devaraj.jpg`,
+    `Social Preview Card: ${siteUrl}/og-image.png`,
     `Last Updated: ${d.lastUpdated}`,
     "",
     "## Identity & Contact",

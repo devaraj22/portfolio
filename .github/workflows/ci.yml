@@ -70,8 +70,8 @@ jobs:
     name: Dependency Security Audit
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # Non-blocking until Dependabot PR #2 (next 14 -> 15) is reviewed and merged.
-    # Flip to false once high/critical production advisories are resolved.
+    # Non-blocking: next@15.5.31 still bundles nested postcss@8.4.31 (2 transitive advisories;
+    # top-level postcss is 8.5.35). Flip to false after upgrading to Next.js 16.
     continue-on-error: true
 
     steps:

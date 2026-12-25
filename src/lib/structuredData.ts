@@ -239,6 +239,18 @@ export function buildProjectPageJsonLd(d: PortfolioData, project: Project) {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": `${siteUrl}/projects/${project.id}#webpage`,
+        url: `${siteUrl}/projects/${project.id}`,
+        name: `${project.title} — Case Study | ${d.personal.name}`,
+        description: project.description,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${siteUrl}#website` },
+        mainEntity: { "@id": `${siteUrl}/projects/${project.id}#software` },
+        ...(toIsoDateTime(d.lastUpdated) ? { dateModified: toIsoDateTime(d.lastUpdated) } : {}),
+        primaryImageOfPage: `${siteUrl}/og-image.png`,
+      },
+      {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },

@@ -53,10 +53,17 @@ describe("structuredData helpers", () => {
     });
   });
 
-  it("builds valid BreadcrumbList, SoftwareSourceCode, and Person nodes for project pages", () => {
+  it("builds valid WebPage, BreadcrumbList, SoftwareSourceCode, and Person nodes for project pages", () => {
     const project = portfolioData.projects[0];
     const jsonLd = buildProjectPageJsonLd(portfolioData, project);
     const graph = jsonLd["@graph"] as GraphNode[];
+
+    const webPage = graph.find((node) => node["@type"] === "WebPage")!;
+    expect(webPage["@id"]).toBe(`${portfolioData.personal.siteUrl}/projects/${project.id}#webpage`);
+    expect(webPage.isPartOf).toEqual({ "@id": `${portfolioData.personal.siteUrl}#website` });
+    expect(webPage.mainEntity).toEqual({ "@id": `${portfolioData.personal.siteUrl}/projects/${project.id}#software` });
+    expect(webPage.primaryImageOfPage).toBe(`${portfolioData.personal.siteUrl}/og-image.png`);
+    expect(webPage.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/);
 
     const breadcrumb = graph.find((node) => node["@type"] === "BreadcrumbList")!;
     const items = breadcrumb.itemListElement as GraphNode[];
