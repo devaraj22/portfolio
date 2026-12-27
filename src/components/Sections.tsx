@@ -15,7 +15,7 @@ export const About = ({ d }: P) => (
 export const Stats = ({ d }: P) => {
   const stats = [
     ["Projects", d.projects.length], ["Hackathons", d.achievements.filter(a => /hackathon/i.test(a.type)).length],
-    ["Research", d.research.items.length], ["Technologies", new Set(d.skills.flatMap(c => c.items.map(i => i.name))).size],
+    ["Research", d.research.items.length], ["Technologies", new Set(d.skills.flatMap(c => c.items.filter(i => i.kind !== "concept").map(i => i.name))).size],
   ] as const; // all derived from data — nothing hard-coded
   return (<div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-6 md:grid-cols-4 md:px-10">
     {stats.map(([l, n]) => <Reveal key={l}><div className="card min-h-40 p-6"><p className="font-mono text-[10px] uppercase tracking-[.2em] text-mute">{l}</p><p className="mt-8 text-5xl tracking-tighter text-accent"><CountUp to={n} /></p></div></Reveal>)}</div>);

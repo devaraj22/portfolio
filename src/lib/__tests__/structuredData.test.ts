@@ -76,4 +76,13 @@ describe("structuredData helpers", () => {
     const person = graph.find((node) => node["@type"] === "Person")!;
     expect(person.sameAs).toEqual(["https://github.com/devaraj22", "https://linkedin.com/in/m-devaraj"]);
   });
+
+  it("counts only concrete technologies (21) while preserving all skill entries (31)", () => {
+    const allSkills = new Set(portfolioData.skills.flatMap((c) => c.items.map((i) => i.name)));
+    const technologies = new Set(
+      portfolioData.skills.flatMap((c) => c.items.filter((i) => i.kind !== "concept").map((i) => i.name))
+    );
+    expect(allSkills.size).toBe(31);
+    expect(technologies.size).toBe(21);
+  });
 });
