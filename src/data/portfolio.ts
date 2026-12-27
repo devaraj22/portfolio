@@ -3,7 +3,7 @@ import { resolveSiteUrl } from "@/lib/site";
 // SINGLE SOURCE OF TRUTH. Edit here; the UI re-renders automatically.
 // Swap for an API/CMS later via src/lib/getPortfolio.ts.
 export const portfolioData: PortfolioData = {
-  lastUpdated: "2026-12-25",
+  lastUpdated: "2026-12-27",
   personal: {
     name: "Devaraj M",
     role: "AI & Data Science Undergraduate",
@@ -58,10 +58,10 @@ export const portfolioData: PortfolioData = {
   ],
   skills: [
     { title: "Languages", items: [{ name: "Python" }, { name: "TypeScript" }, { name: "HTML" }, { name: "CSS" }] },
-    { title: "Generative AI & RAG", items: [{ name: "LLMs" }, { name: "Agentic RAG" }, { name: "LangGraph" }, { name: "LangChain" }, { name: "LlamaIndex" }, { name: "ChromaDB" }, { name: "Prompt Engineering" }, { name: "Ollama" }, { name: "Groq Cloud API" }] },
+    { title: "Generative AI & RAG", items: [{ name: "LLMs", kind: "concept" }, { name: "Agentic RAG", kind: "concept" }, { name: "LangGraph" }, { name: "LangChain" }, { name: "LlamaIndex" }, { name: "ChromaDB" }, { name: "Prompt Engineering", kind: "concept" }, { name: "Ollama" }, { name: "Groq Cloud API" }] },
     { title: "Frameworks & Libraries", items: [{ name: "FastAPI" }, { name: "React" }, { name: "Streamlit" }, { name: "Pandas" }, { name: "NumPy" }, { name: "Matplotlib" }] },
-    { title: "AI / ML Domains", items: [{ name: "NLP" }, { name: "Computer Vision" }, { name: "OCR" }, { name: "Whisper ASR" }, { name: "REST APIs" }] },
-    { title: "Engineering & Tools", items: [{ name: "Git" }, { name: "GitHub" }, { name: "API Integration" }, { name: "Database Migrations" }, { name: "Jupyter Notebook" }, { name: "Google Colab" }, { name: "VS Code" }] },
+    { title: "AI / ML Domains", items: [{ name: "NLP", kind: "concept" }, { name: "Computer Vision", kind: "concept" }, { name: "OCR", kind: "concept" }, { name: "Whisper ASR", kind: "concept" }, { name: "REST APIs", kind: "concept" }] },
+    { title: "Engineering & Tools", items: [{ name: "Git" }, { name: "GitHub" }, { name: "API Integration", kind: "concept" }, { name: "Database Migrations", kind: "concept" }, { name: "Jupyter Notebook" }, { name: "Google Colab" }, { name: "VS Code" }] },
   ],
   projects: [
     {
