@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono", display:
 
 const defaultTitle = `${d.personal.name} — AI Engineer Portfolio`;
 const description =
-  "Devaraj M — AI & Data Science undergraduate & former AI/ML Engineer Intern (AmperePro). Building Agentic RAG, NLP, Computer Vision, FastAPI & React systems.";
+  "Devaraj M — AI Engineer Portfolio. Former AI/ML Engineer Intern (AmperePro) & B.Tech AI & Data Science student building Agentic RAG, NLP, CV, FastAPI & React.";
 
 export const viewport: Viewport = {
   themeColor: d.personal.accentColor,
